@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Gallary</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- HEADER START -->
+    <header class="site-header">
+      <div class="header-container">
+        <!-- Logo -->
+        <div class="header-logo">
+          <img src="logo.png" alt="Brand Logo" />
+        </div>
+
+        <!-- Navigation -->
+        <nav class="header-nav">
+          <ul>
+            <li><a href="/" class="active">Home</a></li>
+            <li><a href="/gallary.html">Gallary</a></li>
+            <li><a href="/#about">About</a></li>
+            <!-- <li><a href="#services">Services</a></li> -->
+            <li><a href="/#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <!-- Mobile Toggle -->
+        <div class="menu-toggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </header>
+    <!-- Gallary Start -->
+    <!-- GALLERY SECTION -->
+    <section class="gallery-section">
+      <div class="gallery-container">
+        <h1 class="gallery-title">Our Gallery</h1>
+
+        <div class="gallery-grid">
+          <!-- ITEM -->
+          <div
+            class="gallery-item"
+            data-title="Royal Wedding"
+            data-desc="A timeless royal wedding captured with elegance and emotion."
+            data-img="hero.png"
+          >
+            <img src="hero.png" alt="" />
+            <div class="overlay">
+              <span>Royal Wedding</span>
+            </div>
+          </div>
+
+          <div
+            class="gallery-item"
+            data-title="Haldi Ceremony"
+            data-desc="Joyful moments filled with laughter, color, and tradition."
+            data-img="hero1.png"
+          >
+            <img src="hero1.png" alt="" />
+            <div class="overlay">
+              <span>Haldi Ceremony</span>
+            </div>
+          </div>
+
+          <div
+            class="gallery-item"
+            data-title="Mehndi Love"
+            data-desc="Intimate details and artistic expressions of love."
+            data-img="hero2.png"
+          >
+            <img src="hero2.png" alt="" />
+            <div class="overlay">
+              <span>Mehndi Love</span>
+            </div>
+          </div>
+          <div
+            class="gallery-item"
+            data-title="Mehndi Love"
+            data-desc="Intimate details and artistic expressions of love."
+            data-img="insta0.jpg"
+          >
+            <img src="insta0.jpg" alt="" />
+            <div class="overlay">
+              <span>Mehndi Love</span>
+            </div>
+          </div>
+          <div
+            class="gallery-item"
+            data-title="Mehndi Love"
+            data-desc="Intimate details and artistic expressions of love."
+            data-img="insta01.jpg"
+          >
+            <img src="insta01.jpg" alt="" />
+            <div class="overlay">
+              <span>Mehndi Love</span>
+            </div>
+          </div>
+
+          <!-- Add more items same way -->
+        </div>
+      </div>
+    </section>
+
+    <!-- POPUP MODAL -->
+    <!-- POPUP MODAL -->
+    <div class="gallery-modal">
+      <div class="modal-box">
+        <button class="close-modal">&times;</button>
+
+        <img id="modal-img" src="" alt="" />
+
+        <div class="modal-text">
+          <h3 id="modal-title"></h3>
+          <p id="modal-desc"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gallary End -->
+    <!-- FOOTER START -->
+    <footer class="site-footer">
+      <div class="footer-container">
+        <!-- Footer About -->
+        <div class="footer-col">
+          <img src="logo.jpg" alt="Footer Logo" class="footer-logo" />
+          <p>
+            We capture moments with clarity and emotion. Our photography
+            reflects stories, people, and real life.
+          </p>
+        </div>
+
+        <!-- Footer Links -->
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Portfolio</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Footer Contact -->
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <p>Email: info@example.com</p>
+          <p>Phone: +91 90000 00000</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">© 2025 Brand Name. All rights reserved.</div>
+    </footer>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+      // Scroll animation
+      $(window).on("scroll load", function () {
+        $(".gallery-item").each(function () {
+          let itemTop = $(this).offset().top;
+          let scrollBottom = $(window).scrollTop() + $(window).height();
+
+          if (scrollBottom > itemTop + 100) {
+            $(this).addClass("show");
+          }
+        });
+      });
+
+      // Open modal
+      $(".gallery-item").on("click", function () {
+        const imgSrc = $(this).find("img").attr("src");
+
+        $("#modal-img").attr("src", imgSrc);
+        $("#modal-title").text($(this).data("title"));
+        $("#modal-desc").text($(this).data("desc"));
+
+        $(".gallery-modal").fadeIn().css("display", "flex");
+      });
+
+      // Close modal
+      $(".close-modal, .gallery-modal").on("click", function (e) {
+        if ($(e.target).is(".gallery-modal, .close-modal")) {
+          $(".gallery-modal").fadeOut();
+        }
+      });
+    </script>
+  </body>
+</html>
